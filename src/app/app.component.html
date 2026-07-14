@@ -1,0 +1,49 @@
+<div class="container">
+  <header>
+    <h1>🎬 Consulta de Filmes - OMDB</h1>
+    <p class="subtitulo">Busque por uma lista de filmes usando a opção <code>s</code> da API OMDB</p>
+  </header>
+
+  <form class="form-busca" (ngSubmit)="buscarFilmes()">
+    <input
+      type="text"
+      name="titulo"
+      [(ngModel)]="titulo"
+      placeholder="Digite o título do filme (ex: Batman, Matrix...)"
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="carregando">
+      {{ carregando ? 'Buscando...' : 'Buscar' }}
+    </button>
+  </form>
+
+  @if (mensagemErro) {
+    <p class="mensagem-erro">{{ mensagemErro }}</p>
+  }
+
+  @if (carregando) {
+    <p class="carregando">Carregando resultados...</p>
+  }
+
+  @if (!carregando && buscaRealizada && filmes.length > 0) {
+    <p class="total-resultados">{{ filmes.length }} filme(s) encontrado(s)</p>
+
+    <div class="lista-filmes">
+      @for (filme of filmes; track filme.imdbID) {
+        <div class="card-filme">
+          @if (filme.Poster && filme.Poster !== 'N/A') {
+            <img [src]="filme.Poster" [alt]="'Poster de ' + filme.Title" />
+          } @else {
+            <div class="sem-poster">Sem imagem</div>
+          }
+          <div class="card-info">
+            <h3>{{ filme.Title }}</h3>
+            <p><strong>Ano:</strong> {{ filme.Year }}</p>
+            <p><strong>Tipo:</strong> {{ filme.Type }}</p>
+            <p class="imdb-id"><strong>IMDB ID:</strong> {{ filme.imdbID }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
