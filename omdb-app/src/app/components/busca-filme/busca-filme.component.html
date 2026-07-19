@@ -1,0 +1,36 @@
+<div class="container">
+  <h1>Busca de Filmes (OMDB)</h1>
+
+  <!-- Formulário de busca -->
+  <form (ngSubmit)="pesquisar()" class="form-busca">
+    <input
+      type="text"
+      name="tituloBusca"
+      placeholder="Digite o título do filme..."
+      [(ngModel)]="tituloBusca"
+    />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <!-- Estado de carregamento -->
+  <p *ngIf="carregando">Buscando filmes...</p>
+
+  <!-- Mensagem de erro / nenhum resultado -->
+  <p class="erro" *ngIf="!carregando && mensagemErro">{{ mensagemErro }}</p>
+
+  <!-- Lista de filmes retornados pela busca (parâmetro s=) -->
+  <div class="lista-filmes" *ngIf="!carregando && filmes.length > 0">
+    <div class="card-filme" *ngFor="let filme of filmes">
+      <img
+        [src]="filme.Poster !== 'N/A' ? filme.Poster : 'https://via.placeholder.com/200x300?text=Sem+poster'"
+        [alt]="filme.Title"
+      />
+      <div class="info-filme">
+        <h3>{{ filme.Title }}</h3>
+        <p><strong>Ano:</strong> {{ filme.Year }}</p>
+        <p><strong>Tipo:</strong> {{ filme.Type }}</p>
+        <p><strong>IMDB ID:</strong> {{ filme.imdbID }}</p>
+      </div>
+    </div>
+  </div>
+</div>
