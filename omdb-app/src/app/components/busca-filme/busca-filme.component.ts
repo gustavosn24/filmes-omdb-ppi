@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FilmeService } from '../../services/filme.service';
@@ -14,10 +14,11 @@ import { Filme } from '../../models/filme.model';
 export class BuscaFilmeComponent {
 
   tituloBusca: string = '';
-  filmes: Filme[] = [];
-  carregando: boolean = false;
-  mensagemErro: string = '';
-  jaBuscou: boolean = false;
+
+  filmes = signal<Filme[]>([]);
+  carregando = signal(false);
+  mensagemErro = signal('');
+  jaBuscou = signal(false);
 
   constructor(private filmeService: FilmeService) { }
 
@@ -25,30 +26,30 @@ export class BuscaFilmeComponent {
     const titulo = this.tituloBusca.trim();
 
     if (!titulo) {
-      this.mensagemErro = 'Digite o nome de um filme para buscar.';
-      this.filmes = [];
+      this.mensagemErro.set('Digite o nome de um filme para buscar.');
+      this.filmes.set([]);
       return;
     }
 
-    this.carregando = true;
-    this.mensagemErro = '';
-    this.jaBuscou = true;
+    this.carregando.set(true);
+    this.mensagemErro.set('');
+    this.jaBuscou.set(true);
 
     this.filmeService.buscarFilmes(titulo).subscribe({
       next: (resposta) => {
-        this.carregando = false;
+        this.carregando.set(false);
 
         if (resposta.Response === 'True' && resposta.Search) {
-          this.filmes = resposta.Search;
+          this.filmes.set(resposta.Search);
         } else {
-          this.filmes = [];
-          this.mensagemErro = resposta.Error || 'Nenhum filme encontrado.';
+          this.filmes.set([]);
+          this.mensagemErro.set(resposta.Error || 'Nenhum filme encontrado.');
         }
       },
       error: (erro) => {
-        this.carregando = false;
-        this.filmes = [];
-        this.mensagemErro = 'Erro ao consultar a API OMDB. Tente novamente.';
+        this.carregando.set(false);
+        this.filmes.set([]);
+        this.mensagemErro.set('Erro ao consultar a API OMDB. Tente novamente.');
         console.error(erro);
       }
     });

@@ -1,7 +1,6 @@
 <div class="container">
   <h1>Busca de Filmes (OMDB)</h1>
 
-  <!-- Formulário de busca -->
   <form (ngSubmit)="pesquisar()" class="form-busca">
     <input
       type="text"
@@ -12,15 +11,12 @@
     <button type="submit">Buscar</button>
   </form>
 
-  <!-- Estado de carregamento -->
-  <p *ngIf="carregando">Buscando filmes...</p>
+  <p *ngIf="carregando()">Buscando filmes...</p>
 
-  <!-- Mensagem de erro / nenhum resultado -->
-  <p class="erro" *ngIf="!carregando && mensagemErro">{{ mensagemErro }}</p>
+  <p class="erro" *ngIf="!carregando() && mensagemErro()">{{ mensagemErro() }}</p>
 
-  <!-- Lista de filmes retornados pela busca (parâmetro s=) -->
-  <div class="lista-filmes" *ngIf="!carregando && filmes.length > 0">
-    <div class="card-filme" *ngFor="let filme of filmes">
+  <div class="lista-filmes" *ngIf="!carregando() && filmes().length > 0">
+    <div class="card-filme" *ngFor="let filme of filmes()">
       <img
         [src]="filme.Poster !== 'N/A' ? filme.Poster : 'https://via.placeholder.com/200x300?text=Sem+poster'"
         [alt]="filme.Title"
